@@ -1,0 +1,238 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import CodeRainBg from '../components/CodeRainBg.astro';
+import { siteConfig, uiCopy } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title = `${siteConfig.fullName} (${siteConfig.alias}) | Cybersecurity & Tech Portfolio`,
+  description = 'Portofolio resmi An Nafi Juta Jack Vucend (Jutapen), Mahasiswa S1 Teknologi Informasi Telkom University Surabaya, fokus Cybersecurity, Digital Forensics, Otomasi Alur Kerja, dan Web Edukasi.',
+  canonicalPath = '/',
+  ogType = 'website',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const ogImageUrl = new URL('/og-cover.svg', siteConfig.siteUrl).toString();
+---
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={siteConfig.fullName} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={`${siteConfig.alias} · ${siteConfig.domain}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent language flash on load -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tapen_lang');
+          if (saved === 'en' || saved === 'id') {
+            document.documentElement.lang = saved;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-obsidian text-textPrimary antialiased selection:bg-emeraldAcc/25 selection:text-emeraldAcc min-h-screen flex flex-col">
+    <a
+      href="#top"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emeraldAcc focus:text-obsidian focus:font-mono focus:text-xs focus:font-semibold"
+    >
+      Skip to content
+    </a>
+    <CodeRainBg />
+    <Navbar />
+
+    <main id="top" class="relative z-10 flex-1">
+      <slot />
+    </main>
+
+    <footer class="relative z-10 border-t border-borderHair/80 bg-obsidian/80 py-7 text-center font-mono text-xs text-textMuted">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>© 2026 {siteConfig.fullName} ({siteConfig.alias}) · {siteConfig.domain}</span>
+        <div class="flex flex-wrap items-center justify-center gap-3 text-textMuted/80">
+          <a href="/.well-known/security.txt" class="hover:text-emeraldAcc transition-colors">security.txt</a>
+          <span aria-hidden="true">·</span>
+          <span>
+            <span data-lang="id">{uiCopy.footer.note.id}</span>
+            <span data-lang="en">{uiCopy.footer.note.en}</span>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-6 right-6 z-50 opacity-0 translate-y-4 pointer-events-none px-4 py-2.5 rounded-lg border border-emeraldAcc/40 bg-surface text-emeraldAcc font-mono text-xs shadow-xl flex items-center gap-2 transition-all duration-200"
+    >
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-msg">Email disalin!</span>
+    </div>
+
+    <script>
+      const LANG_KEY = 'tapen_lang';
+
+      function getCurrentLang(): 'id' | 'en' {
+        const htmlLang = document.documentElement.lang;
+        return htmlLang === 'en' ? 'en' : 'id';
+      }
+
+      function syncLangButtons(lang: 'id' | 'en') {
+        const btnId = document.getElementById('lang-id');
+        const btnEn = document.getElementById('lang-en');
+        if (!btnId || !btnEn) return;
+
+        const activeCls = 'px-2.5 py-1 rounded-md font-semibold transition-colors bg-emeraldAcc/15 text-emeraldAcc';
+        const idleCls = 'px-2.5 py-1 rounded-md font-semibold transition-colors text-textMuted hover:text-textPrimary';
+
+        if (lang === 'id') {
+          btnId.className = activeCls;
+          btnId.setAttribute('aria-pressed', 'true');
+          btnEn.className = idleCls;
+          btnEn.setAttribute('aria-pressed', 'false');
+        } else {
+          btnEn.className = activeCls;
+          btnEn.setAttribute('aria-pressed', 'true');
+          btnId.className = idleCls;
+          btnId.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      function setLanguage(lang: 'id' | 'en') {
+        document.documentElement.lang = lang;
+        try {
+          localStorage.setItem(LANG_KEY, lang);
+        } catch {
+          // Ignore storage restrictions
+        }
+        syncLangButtons(lang);
+        window.dispatchEvent(new CustomEvent('tapen:langchange', { detail: { lang } }));
+      }
+
+      // Initialize language UI
+      const initialLang = getCurrentLang();
+      syncLangButtons(initialLang);
+
+      document.getElementById('lang-id')?.addEventListener('click', () => setLanguage('id'));
+      document.getElementById('lang-en')?.addEventListener('click', () => setLanguage('en'));
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function closeMobileMenu() {
+        mobileMenu?.classList.add('hidden');
+        iconOpen?.classList.remove('hidden');
+        iconClose?.classList.add('hidden');
+        mobileBtn?.setAttribute('aria-expanded', 'false');
+      }
+
+      mobileBtn?.addEventListener('click', () => {
+        const isHidden = mobileMenu?.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu?.classList.remove('hidden');
+          iconOpen?.classList.add('hidden');
+          iconClose?.classList.remove('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          closeMobileMenu();
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      // Toast helper
+      let toastTimer: number | undefined;
+      function showToast(message: string) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      (window as unknown as Record<string, unknown>).__tapenToast = showToast;
+
+      // Copy email button
+      document.getElementById('copy-email-btn')?.addEventListener('click', async () => {
+        const email = 'annafijutajack@gmail.com';
+        const lang = getCurrentLang();
+        try {
+          await navigator.clipboard.writeText(email);
+          showToast(lang === 'en' ? 'Email copied!' : 'Email disalin!');
+        } catch {
+          showToast(email);
+        }
+      });
+
+      // Scroll reveal observer
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+    </script>
+  </body>
+</html>

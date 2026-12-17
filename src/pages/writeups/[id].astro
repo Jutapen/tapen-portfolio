@@ -1,0 +1,193 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig, uiCopy } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('writeups');
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const wordCount = (entry.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 200));
+const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+<BaseLayout
+  title={`${entry.data.title} | ${siteConfig.alias}`}
+  description={entry.data.summaryId}
+  canonicalPath={`/writeups/${entry.id}`}
+  ogType="article"
+>
+  <article class="pt-28 pb-24 max-w-5xl mx-auto px-4 sm:px-6">
+    <!-- Breadcrumb -->
+    <div class="mb-6">
+      <a
+        href="/writeups"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-textMuted hover:text-emeraldAcc transition-colors"
+      >
+        <span aria-hidden="true">←</span>
+        <span data-lang="id">{uiCopy.writeups.backToList.id}</span>
+        <span data-lang="en">{uiCopy.writeups.backToList.en}</span>
+      </a>
+    </div>
+
+    <!-- Article Header -->
+    <header class="rounded-2xl border border-borderHair bg-surface p-6 sm:p-8 mb-8 space-y-4">
+      <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+        <span class="px-2.5 py-0.5 rounded bg-cyanAcc/10 border border-cyanAcc/25 text-cyanAcc">
+          {entry.data.category}
+        </span>
+        {entry.data.incidentId && (
+          <span class="px-2.5 py-0.5 rounded bg-amberAcc/10 border border-amberAcc/25 text-amberAcc">
+            {entry.data.incidentId}
+          </span>
+        )}
+        <span class="text-textMuted">{entry.data.date}</span>
+        <span class="text-borderHair">·</span>
+        <span class="text-emeraldAcc">
+          {readingMinutes}{' '}
+          <span data-lang="id">{uiCopy.writeups.readingTimeSuffix.id}</span>
+          <span data-lang="en">{uiCopy.writeups.readingTimeSuffix.en}</span>
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-textPrimary leading-tight">
+        {entry.data.title}
+      </h1>
+
+      <p class="text-sm sm:text-base text-textMuted leading-relaxed">
+        <span data-lang="id">{entry.data.summaryId}</span>
+        <span data-lang="en">{entry.data.summaryEn}</span>
+      </p>
+
+      <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-textMuted">
+        {entry.data.tags.map((tag) => (
+          <span class="px-2.5 py-0.5 rounded bg-obsidian border border-borderHair">{tag}</span>
+        ))}
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Main Content -->
+      <div class="lg:col-span-8 min-w-0">
+        <div id="writeup-prose" class="prose-cyber rounded-2xl border border-borderHair bg-surface/70 p-6 sm:p-8">
+          <Content />
+        </div>
+
+        {/* Optional Spoiler / Redacted Flag Box */}
+        {entry.data.flagRedacted && (
+          <div class="mt-6 rounded-xl border border-amberAcc/30 bg-surface p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="font-mono text-xs text-amberAcc font-semibold">
+                [FLAG / SPOILER STATUS]
+              </div>
+              <button
+                id="spoiler-toggle-btn"
+                type="button"
+                aria-expanded="false"
+                class="px-3 py-1.5 rounded-lg border border-borderHair bg-obsidian font-mono text-xs text-textPrimary hover:border-emeraldAcc/60 hover:text-emeraldAcc transition-colors cursor-pointer"
+              >
+                <span data-lang="id">{uiCopy.writeups.spoilerToggleShow.id}</span>
+                <span data-lang="en">{uiCopy.writeups.spoilerToggleShow.en}</span>
+              </button>
+            </div>
+
+            <div id="spoiler-box" class="spoiler-blur p-3.5 rounded-lg bg-obsidian border border-borderHair font-mono text-xs space-y-1.5">
+              <div class="text-emeraldAcc font-semibold">{entry.data.flagRedacted}</div>
+              {entry.data.spoilerNoteId && (
+                <p class="text-textMuted font-sans text-xs">
+                  <span data-lang="id">{entry.data.spoilerNoteId}</span>
+                  <span data-lang="en">{entry.data.spoilerNoteEn ?? entry.data.spoilerNoteId}</span>
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- Sticky Table of Contents -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+        {tocItems.length > 0 && (
+          <div class="rounded-xl border border-borderHair bg-surface p-5 space-y-3">
+            <h2 class="font-mono text-xs uppercase tracking-wider text-emeraldAcc font-semibold">
+              <span data-lang="id">{uiCopy.writeups.tocTitle.id}</span>
+              <span data-lang="en">{uiCopy.writeups.tocTitle.en}</span>
+            </h2>
+            <nav aria-label="Table of contents">
+              <ul class="space-y-2 text-xs font-mono">
+                {tocItems.map((heading) => (
+                  <li class={heading.depth === 3 ? 'pl-3' : ''}>
+                    <a
+                      href={`#${heading.slug}`}
+                      class="text-textMuted hover:text-cyanAcc transition-colors block leading-snug"
+                    >
+                      {heading.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        )}
+
+        <div class="rounded-xl border border-borderHair bg-surface p-5 font-mono text-xs space-y-2 text-textMuted">
+          <div class="text-textPrimary font-semibold">Author</div>
+          <div>{siteConfig.fullName} ({siteConfig.alias})</div>
+          <div class="text-emeraldAcc">Telkom University Surabaya · HIMATISI</div>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <script>
+    // Enhance every code block with a Copy Code button (safe DOM)
+    const prose = document.getElementById('writeup-prose');
+    if (prose) {
+      prose.querySelectorAll('pre').forEach((pre) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'code-block-wrapper';
+        pre.parentNode?.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-code-btn';
+        btn.textContent = 'Copy';
+
+        btn.addEventListener('click', async () => {
+          const codeText = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+          try {
+            await navigator.clipboard.writeText(codeText);
+            btn.textContent = 'Copied!';
+            window.setTimeout(() => {
+              btn.textContent = 'Copy';
+            }, 1800);
+          } catch {
+            btn.textContent = 'Failed';
+            window.setTimeout(() => {
+              btn.textContent = 'Copy';
+            }, 1800);
+          }
+        });
+
+        wrapper.appendChild(btn);
+      });
+    }
+
+    // Optional Spoiler Toggle
+    const spoilerBtn = document.getElementById('spoiler-toggle-btn');
+    const spoilerBox = document.getElementById('spoiler-box');
+    spoilerBtn?.addEventListener('click', () => {
+      if (!spoilerBox) return;
+      const revealed = spoilerBox.classList.toggle('revealed');
+      spoilerBtn.setAttribute('aria-expanded', revealed ? 'true' : 'false');
+    });
+  </script>
+</BaseLayout>

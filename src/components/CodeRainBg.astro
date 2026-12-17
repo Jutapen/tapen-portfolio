@@ -1,0 +1,120 @@
+<canvas
+  id="code-rain-canvas"
+  aria-hidden="true"
+  class="fixed inset-0 z-0 w-full h-full pointer-events-none opacity-30 transition-opacity duration-300"
+></canvas>
+
+<script>
+  const canvas = document.getElementById('code-rain-canvas') as HTMLCanvasElement | null;
+  const toggleBtn = document.getElementById('rain-toggle-btn') as HTMLButtonElement | null;
+  const RAIN_KEY = 'tapen_rain_enabled';
+
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const glyphs = '0123456789ABCDEF{}[]<>/\\$#@*+=-_:;~';
+    const fontSize = 15;
+    let columns = 0;
+    let drops: number[] = [];
+    let rafId = 0;
+    let lastTick = 0;
+    const frameInterval = 46; // ~22 fps for calm, readable motion
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let enabled = !prefersReduced;
+
+    try {
+      const saved = localStorage.getItem(RAIN_KEY);
+      if (saved === 'off') enabled = false;
+      if (saved === 'on') enabled = true;
+    } catch {
+      // Ignore storage errors
+    }
+
+    function syncButton() {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      toggleBtn.textContent = enabled ? 'FX: ON' : 'FX: OFF';
+      if (enabled) {
+        toggleBtn.className =
+          'min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 sm:py-1 rounded-lg border border-emeraldAcc/40 bg-emeraldAcc/10 font-mono text-[11px] font-semibold text-emeraldAcc hover:border-emeraldAcc transition-colors';
+      } else {
+        toggleBtn.className =
+          'min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 sm:py-1 rounded-lg border border-borderHair bg-surface font-mono text-[11px] font-semibold text-textMuted hover:text-textPrimary transition-colors';
+      }
+      canvas?.classList.toggle('opacity-0', !enabled);
+      canvas?.classList.toggle('opacity-30', enabled);
+    }
+
+    function resize() {
+      if (!canvas || !ctx) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      columns = Math.max(1, Math.floor(canvas.width / fontSize));
+      drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -40));
+      ctx.fillStyle = '#0B0F14';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function drawFrame(now: number) {
+      if (!enabled || !canvas || !ctx) return;
+      rafId = window.requestAnimationFrame(drawFrame);
+
+      if (document.visibilityState === 'hidden') return;
+      if (now - lastTick < frameInterval) return;
+      lastTick = now;
+
+      // Translucent obsidian trail
+      ctx.fillStyle = 'rgba(11, 15, 20, 0.14)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.font = `500 ${fontSize}px "JetBrains Mono", monospace`;
+
+      for (let i = 0; i < columns; i++) {
+        const char = glyphs[Math.floor(Math.random() * glyphs.length)];
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+
+        // Bright head glyph occasionally, calm emerald tail
+        ctx.fillStyle = Math.random() > 0.92 ? '#6EE7B7' : '#10B981';
+        ctx.fillText(char, x, y);
+
+        if (y > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i] += 1;
+      }
+    }
+
+    function start() {
+      if (!enabled) return;
+      window.cancelAnimationFrame(rafId);
+      lastTick = 0;
+      rafId = window.requestAnimationFrame(drawFrame);
+    }
+
+    function stop() {
+      window.cancelAnimationFrame(rafId);
+    }
+
+    resize();
+    syncButton();
+    if (enabled) start();
+
+    window.addEventListener('resize', resize, { passive: true });
+
+    toggleBtn?.addEventListener('click', () => {
+      enabled = !enabled;
+      try {
+        localStorage.setItem(RAIN_KEY, enabled ? 'on' : 'off');
+      } catch {
+        // Ignore storage errors
+      }
+      syncButton();
+      if (enabled) {
+        start();
+      } else {
+        stop();
+      }
+    });
+  }
+</script>

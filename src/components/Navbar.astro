@@ -1,0 +1,126 @@
+---
+import { siteConfig, uiCopy } from '../data/profile';
+---
+
+<header class="fixed top-0 inset-x-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-borderHair/80">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+    <!-- Brand -->
+    <a
+      href="/"
+      class="flex items-center gap-2 font-mono text-sm sm:text-base font-semibold tracking-tight text-textPrimary hover:text-emeraldAcc transition-colors"
+    >
+      <span class="text-emeraldAcc" aria-hidden="true">&gt;_</span>
+      <span>~/{siteConfig.domain}</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <div class="hidden md:flex items-center gap-6 text-sm text-textMuted">
+      <a href="/#about" class="hover:text-textPrimary transition-colors">
+        <span data-lang="id">{uiCopy.nav.about.id}</span>
+        <span data-lang="en">{uiCopy.nav.about.en}</span>
+      </a>
+      <a href="/#projects" class="hover:text-textPrimary transition-colors">
+        <span data-lang="id">{uiCopy.nav.projects.id}</span>
+        <span data-lang="en">{uiCopy.nav.projects.en}</span>
+      </a>
+      <a href="/writeups" class="hover:text-textPrimary transition-colors">
+        <span data-lang="id">{uiCopy.nav.writeup.id}</span>
+        <span data-lang="en">{uiCopy.nav.writeup.en}</span>
+      </a>
+      <a href="/#certificates" class="hover:text-textPrimary transition-colors">
+        <span data-lang="id">{uiCopy.nav.certificates.id}</span>
+        <span data-lang="en">{uiCopy.nav.certificates.en}</span>
+      </a>
+      <a href="/#experience" class="hover:text-textPrimary transition-colors">
+        <span data-lang="id">{uiCopy.nav.experience.id}</span>
+        <span data-lang="en">{uiCopy.nav.experience.en}</span>
+      </a>
+      <a href="/#contact" class="hover:text-textPrimary transition-colors">
+        <span data-lang="id">{uiCopy.nav.contact.id}</span>
+        <span data-lang="en">{uiCopy.nav.contact.en}</span>
+      </a>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button
+        id="rain-toggle-btn"
+        type="button"
+        aria-pressed="true"
+        aria-label="Toggle code rain background animation"
+        class="min-h-[36px] sm:min-h-[30px] px-2.5 py-1.5 sm:py-1 rounded-lg border border-emeraldAcc/40 bg-emeraldAcc/10 font-mono text-[11px] font-semibold text-emeraldAcc hover:border-emeraldAcc transition-colors"
+      >
+        FX: ON
+      </button>
+
+      <div
+        class="inline-flex items-center rounded-lg border border-borderHair bg-surface p-0.5 font-mono text-xs"
+        role="group"
+        aria-label="Language switch"
+      >
+        <button
+          id="lang-id"
+          type="button"
+          aria-pressed="true"
+          class="min-h-[36px] sm:min-h-[30px] px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-md font-semibold transition-colors bg-emeraldAcc/15 text-emeraldAcc"
+        >
+          ID
+        </button>
+        <button
+          id="lang-en"
+          type="button"
+          aria-pressed="false"
+          class="min-h-[36px] sm:min-h-[30px] px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-md font-semibold transition-colors text-textMuted hover:text-textPrimary"
+        >
+          EN
+        </button>
+      </div>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-borderHair bg-surface text-textMuted hover:text-textPrimary hover:border-emeraldAcc/60 transition-colors"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="md:hidden hidden border-t border-borderHair bg-obsidian">
+    <div class="px-4 py-4 flex flex-col gap-2 text-sm">
+      <a href="/#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textMuted hover:text-textPrimary hover:bg-surface transition-colors">
+        <span data-lang="id">{uiCopy.nav.about.id}</span>
+        <span data-lang="en">{uiCopy.nav.about.en}</span>
+      </a>
+      <a href="/#projects" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textMuted hover:text-textPrimary hover:bg-surface transition-colors">
+        <span data-lang="id">{uiCopy.nav.projects.id}</span>
+        <span data-lang="en">{uiCopy.nav.projects.en}</span>
+      </a>
+      <a href="/writeups" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textMuted hover:text-textPrimary hover:bg-surface transition-colors">
+        <span data-lang="id">{uiCopy.nav.writeup.id}</span>
+        <span data-lang="en">{uiCopy.nav.writeup.en}</span>
+      </a>
+      <a href="/#certificates" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textMuted hover:text-textPrimary hover:bg-surface transition-colors">
+        <span data-lang="id">{uiCopy.nav.certificates.id}</span>
+        <span data-lang="en">{uiCopy.nav.certificates.en}</span>
+      </a>
+      <a href="/#experience" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textMuted hover:text-textPrimary hover:bg-surface transition-colors">
+        <span data-lang="id">{uiCopy.nav.experience.id}</span>
+        <span data-lang="en">{uiCopy.nav.experience.en}</span>
+      </a>
+      <a href="/#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textMuted hover:text-textPrimary hover:bg-surface transition-colors">
+        <span data-lang="id">{uiCopy.nav.contact.id}</span>
+        <span data-lang="en">{uiCopy.nav.contact.en}</span>
+      </a>
+    </div>
+  </div>
+</header>

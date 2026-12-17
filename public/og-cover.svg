@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B0F14"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#111821" stroke="#1E2A38" stroke-width="2"/>
+  <circle cx="96" cy="96" r="8" fill="#10B981"/>
+  <text x="120" y="102" fill="#8B98A9" font-family="monospace" font-size="22">~/tapen.loc.cc</text>
+  <text x="96" y="250" fill="#E6EDF3" font-family="sans-serif" font-size="56" font-weight="700">An Nafi Juta Jack Vucend</text>
+  <text x="96" y="315" fill="#10B981" font-family="monospace" font-size="30">Jutapen · Cybersecurity &amp; Tech Portfolio</text>
+  <text x="96" y="390" fill="#8B98A9" font-family="sans-serif" font-size="26">Cybersecurity · Digital Forensics · Workflow Automation · Edu Web</text>
+  <text x="96" y="515" fill="#38BDF8" font-family="monospace" font-size="22">https://tapen.loc.cc  |  Telkom University Surabaya</text>
+</svg>

@@ -1,0 +1,359 @@
+---
+import { siteConfig, uiCopy } from '../data/profile';
+---
+
+<section class="relative pt-28 pb-20 sm:pt-36 sm:pb-24 hero-grid border-b border-borderHair/70 overflow-hidden">
+  <div class="absolute inset-0 hero-glow pointer-events-none" aria-hidden="true"></div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+    <!-- Left Hero Copy -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-textPrimary leading-tight">
+            {siteConfig.fullName}
+          </h1>
+          <span class="px-2.5 py-1 rounded-md border border-borderHair bg-surface font-mono text-xs sm:text-sm text-cyanAcc font-medium">
+            {siteConfig.alias}
+          </span>
+        </div>
+        <p class="font-mono text-xs sm:text-sm text-emeraldAcc">
+          <span data-lang="id">{uiCopy.hero.pill.id}</span>
+          <span data-lang="en">{uiCopy.hero.pill.en}</span>
+        </p>
+        <p class="text-base sm:text-lg text-textMuted leading-relaxed max-w-2xl">
+          <span data-lang="id">{uiCopy.hero.subtitle.id}</span>
+          <span data-lang="en">{uiCopy.hero.subtitle.en}</span>
+        </p>
+      </div>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emeraldAcc text-obsidian font-semibold text-sm hover:bg-emerald-400 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+          </svg>
+          <span data-lang="id">{uiCopy.hero.ctaProjects.id}</span>
+          <span data-lang="en">{uiCopy.hero.ctaProjects.en}</span>
+        </a>
+        <a
+          href="/writeups"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-borderHair bg-surface text-textPrimary font-medium text-sm hover:border-cyanAcc/60 hover:text-cyanAcc transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span data-lang="id">{uiCopy.hero.ctaWriteup.id}</span>
+          <span data-lang="en">{uiCopy.hero.ctaWriteup.en}</span>
+        </a>
+        <button
+          id="focus-terminal-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-borderHair bg-obsidian/70 text-textMuted font-mono text-sm hover:border-emeraldAcc/60 hover:text-emeraldAcc transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">&gt;_</span>
+          <span data-lang="id">{uiCopy.hero.ctaTerminal.id}</span>
+          <span data-lang="en">{uiCopy.hero.ctaTerminal.en}</span>
+        </button>
+      </div>
+
+      <!-- Direct Social / Email Links -->
+      <div class="flex flex-wrap items-center gap-5 pt-2 text-xs sm:text-sm font-mono text-textMuted">
+        <a href={`mailto:${siteConfig.email}`} class="inline-flex items-center gap-2 hover:text-emeraldAcc transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>{siteConfig.email}</span>
+        </a>
+        <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-emeraldAcc transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href={siteConfig.linkedinUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-emeraldAcc transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Interactive Safe-DOM Terminal -->
+    <div class="lg:col-span-5">
+      <div id="terminal-card" class="rounded-xl border border-borderHair bg-surface shadow-2xl overflow-hidden transition-colors duration-300">
+        <!-- Terminal Header -->
+        <div class="px-4 py-2.5 bg-[#0E141C] border-b border-borderHair flex items-center justify-between">
+          <div class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amberAcc/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emeraldAcc/80"></span>
+          </div>
+          <span class="font-mono text-xs text-textMuted">jutapen@tapen:~$</span>
+          <span class="font-mono text-[10px] text-emeraldAcc/80 px-1.5 py-0.5 rounded bg-emeraldAcc/10 border border-emeraldAcc/20">zsh</span>
+        </div>
+
+        <!-- Terminal Output (strictly textContent DOM) -->
+        <div
+          id="terminal-output"
+          class="term-scroll p-4 h-64 sm:h-72 overflow-y-auto font-mono text-xs leading-relaxed space-y-2.5 text-textPrimary"
+          aria-live="polite"
+        ></div>
+
+        <!-- Quick Command Chips -->
+        <div class="px-3 py-2 border-t border-borderHair/70 bg-[#0D131A] flex flex-wrap gap-1.5">
+          {['help', 'whoami', 'skills', 'projects', 'ctf', 'contact', 'ls', 'cat focus.txt'].map((cmd) => (
+            <button
+              type="button"
+              class="cmd-chip px-2.5 py-1.5 sm:py-1 rounded border border-borderHair bg-surface font-mono text-[11px] text-textMuted hover:text-emeraldAcc hover:border-emeraldAcc/50 transition-colors"
+              data-cmd={cmd}
+            >
+              {cmd}
+            </button>
+          ))}
+          <button
+            type="button"
+            class="cmd-chip px-2.5 py-1.5 sm:py-1 rounded border border-borderHair bg-surface font-mono text-[11px] text-rose-400/90 hover:border-rose-400/50 transition-colors"
+            data-cmd="clear"
+          >
+            clear
+          </button>
+        </div>
+
+        <!-- Terminal Input -->
+        <form id="terminal-form" class="px-4 py-2.5 border-t border-borderHair bg-[#0B0F14] flex items-center gap-2 font-mono text-xs focus-within:ring-1 focus-within:ring-emeraldAcc focus-within:ring-inset">
+          <label for="terminal-input" class="text-emeraldAcc font-semibold shrink-0">$</label>
+          <input
+            id="terminal-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder={uiCopy.hero.termPlaceholder.id}
+            class="w-full bg-transparent text-textPrimary placeholder:text-textMuted/50 focus:outline-none"
+          />
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface TermLine {
+    label?: string;
+    labelClass?: string;
+    text: string;
+    textClass?: string;
+  }
+
+  const termOutput = document.getElementById('terminal-output');
+  const termForm = document.getElementById('terminal-form') as HTMLFormElement | null;
+  const termInput = document.getElementById('terminal-input') as HTMLInputElement | null;
+
+  const virtualFiles: Record<string, string[]> = {
+    'focus.txt': [
+      'Cybersecurity · Digital Forensics · Workflow Automation · Educational Web Games',
+    ],
+    'profile.txt': [
+      'Name   : An Nafi Juta Jack Vucend (Jutapen)',
+      'Origin : Mojokerto, East Java, Indonesia',
+      'Campus : Telkom University Surabaya, S1 IT (2025, IT-08-02) · HIMATISI',
+      'School : SMK Nasional Dawarblandong (TKJ, 2021–2024)',
+      'Goal   : Cyber Intelligence Analyst / Security Agent (BSSN)',
+    ],
+    'ctf_notes.txt': [
+      'Events : Black Hat India CTF 2026 (#162) · Meta4sec 3.0 Finalist · Athena CTF · BroncoCTF · HIDC',
+      'Focus  : Cloud Forensics · Cryptography · Mobile RE · ICS/OT · SIGINT',
+      'Latest : GHOST IN THE CLUSTER (INC-DBP-2026-1124), Flag: TryHards{REDACTED}',
+    ],
+    'contact.txt': [
+      'Email    : annafijutajack@gmail.com',
+      'GitHub   : https://github.com/Jutapen',
+      'LinkedIn : https://linkedin.com/in/annafijuta',
+      'Domain   : https://tapen.loc.cc',
+    ],
+  };
+
+  function getCommandLines(cmd: string, args: string[]): TermLine[] {
+    switch (cmd) {
+      case 'help':
+        return [
+          {
+            label: 'commands: ',
+            labelClass: 'text-emeraldAcc',
+            text: 'help, whoami, skills, projects, ctf, contact, ls, cat <file>, clear',
+          },
+          {
+            text: 'Tip: try "ls" then "cat profile.txt" or click a quick chip below.',
+            textClass: 'text-textMuted/80',
+          },
+        ];
+      case 'whoami':
+        return [
+          { label: 'name    : ', labelClass: 'text-cyanAcc', text: 'An Nafi Juta Jack Vucend (Jutapen)' },
+          { label: 'campus  : ', labelClass: 'text-cyanAcc', text: 'Telkom University Surabaya · S1 IT (Sem 3)' },
+          { label: 'domain  : ', labelClass: 'text-cyanAcc', text: 'https://tapen.loc.cc' },
+          { label: 'target  : ', labelClass: 'text-cyanAcc', text: 'Cyber Intelligence Analyst / Security Agent (BSSN)' },
+        ];
+      case 'skills':
+        return [
+          { label: '[cyber] ', labelClass: 'text-emeraldAcc', text: 'Web Pentesting, Digital Forensics, Crypto, Rev, OSINT, CTFd, WSL Kali' },
+          { label: '[dev]   ', labelClass: 'text-cyanAcc', text: 'Python 3.13/3.14, Go, Playwright, n8n, Pygame, HTML/CSS/JS' },
+          { label: '[cloud] ', labelClass: 'text-amberAcc', text: 'Linux, TKJ Networking, Cloudflare, GKE, Cloud Run, BigQuery, Terraform' },
+        ];
+      case 'projects':
+        return [
+          { text: '1. C.O.D.E Challenge 2026 Platform Ops (CTFd & Anti-Cheating)' },
+          { text: '2. 3D Damar Kurung Educational Web Game' },
+          { text: '3. Game Edukasi Pramuka & Kata Pygame' },
+          { text: '4. CLI BMI Calculator (Go + ASCII Charts)' },
+          { text: '5. Automation Workflows (n8n + Playwright + Python/Go)' },
+          { text: '6. 6-Station Outdoor Rotation & HT Scoring System' },
+          { text: '7. Home Server Lab Notes (HP 14-af115AU)' },
+          { text: '8. WEABO AI Agent & Google Cloud Labs' },
+        ];
+      case 'ctf':
+        return [
+          { label: 'events  : ', labelClass: 'text-emeraldAcc', text: 'Black Hat India CTF 2026 (#162) · Meta4sec 3.0 Finalist · Athena CTF · HIDC' },
+          { label: 'domains : ', labelClass: 'text-cyanAcc', text: 'Cloud Forensics, Cryptography, Mobile RE, ICS/OT, SIGINT' },
+          { label: 'archive : ', labelClass: 'text-amberAcc', text: '7 write-ups published -> /writeups' },
+        ];
+      case 'contact':
+        return [
+          { label: 'email    : ', labelClass: 'text-emeraldAcc', text: 'annafijutajack@gmail.com' },
+          { label: 'github   : ', labelClass: 'text-cyanAcc', text: 'https://github.com/Jutapen' },
+          { label: 'linkedin : ', labelClass: 'text-cyanAcc', text: 'https://linkedin.com/in/annafijuta' },
+        ];
+      case 'ls':
+        return [
+          {
+            text: Object.keys(virtualFiles).join('   '),
+            textClass: 'text-emeraldAcc',
+          },
+        ];
+      case 'cat': {
+        const target = args[0];
+        if (!target) {
+          return [{ text: 'usage: cat <filename>  (run "ls" to list files)', textClass: 'text-amberAcc' }];
+        }
+        const fileLines = virtualFiles[target];
+        if (!fileLines) {
+          return [{ text: `cat: ${target}: No such file or directory`, textClass: 'text-rose-400' }];
+        }
+        return fileLines.map((line) => ({ text: line }));
+      }
+      default:
+        return [
+          {
+            label: 'command not found: ',
+            labelClass: 'text-rose-400',
+            text: `${cmd}. Type "help" for available commands.`,
+          },
+        ];
+    }
+  }
+
+  function appendTermEntry(rawCommand: string, lines: TermLine[]) {
+    if (!termOutput) return;
+
+    const entry = document.createElement('div');
+    entry.className = 'space-y-1';
+
+    const promptRow = document.createElement('div');
+    promptRow.className = 'flex items-center gap-2';
+
+    const dollar = document.createElement('span');
+    dollar.className = 'text-emeraldAcc shrink-0';
+    dollar.textContent = '$';
+
+    const cmdSpan = document.createElement('span');
+    cmdSpan.className = 'text-textPrimary break-all';
+    cmdSpan.textContent = rawCommand;
+
+    promptRow.appendChild(dollar);
+    promptRow.appendChild(cmdSpan);
+    entry.appendChild(promptRow);
+
+    const responseWrap = document.createElement('div');
+    responseWrap.className = 'pl-3.5 text-textMuted space-y-0.5';
+
+    lines.forEach((line) => {
+      const row = document.createElement('div');
+      if (line.label) {
+        const labelSpan = document.createElement('span');
+        labelSpan.className = line.labelClass ?? 'text-emeraldAcc';
+        labelSpan.textContent = line.label;
+        row.appendChild(labelSpan);
+      }
+      const textSpan = document.createElement('span');
+      if (line.textClass) textSpan.className = line.textClass;
+      textSpan.textContent = line.text;
+      row.appendChild(textSpan);
+      responseWrap.appendChild(row);
+    });
+
+    entry.appendChild(responseWrap);
+    termOutput.appendChild(entry);
+    termOutput.scrollTop = termOutput.scrollHeight;
+  }
+
+  function runCommand(rawInput: string) {
+    const trimmed = rawInput.trim();
+    if (!trimmed) return;
+
+    const parts = trimmed.split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+    const args = parts.slice(1);
+
+    if (cmd === 'clear') {
+      if (termOutput) termOutput.replaceChildren();
+      return;
+    }
+
+    const outputLines = getCommandLines(cmd, args);
+    appendTermEntry(trimmed, outputLines);
+  }
+
+  // Boot sequence
+  runCommand('whoami');
+  runCommand('cat focus.txt');
+
+  termForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!termInput) return;
+    runCommand(termInput.value);
+    termInput.value = '';
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.cmd-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cmd = chip.dataset.cmd;
+      if (cmd) runCommand(cmd);
+      termInput?.focus();
+    });
+  });
+
+  document.getElementById('focus-terminal-btn')?.addEventListener('click', () => {
+    const card = document.getElementById('terminal-card');
+    card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card?.classList.add('border-emeraldAcc');
+    window.setTimeout(() => card?.classList.remove('border-emeraldAcc'), 1400);
+    window.setTimeout(() => termInput?.focus(), 450);
+  });
+
+  function syncPlaceholder(lang: string) {
+    if (!termInput) return;
+    termInput.placeholder =
+      lang === 'en'
+        ? 'type a command (e.g. help, ls, cat focus.txt)...'
+        : 'ketik perintah (mis: help, ls, cat focus.txt)...';
+  }
+
+  syncPlaceholder(document.documentElement.lang);
+  window.addEventListener('tapen:langchange', (ev) => {
+    const custom = ev as CustomEvent<{ lang: string }>;
+    syncPlaceholder(custom.detail.lang);
+  });
+</script>

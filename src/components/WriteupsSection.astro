@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import { siteConfig, uiCopy } from '../data/profile';
+
+const writeups = (await getCollection('writeups')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+---
+
+<section id="writeup" class="py-20 sm:py-24 border-t border-borderHair/70 max-w-6xl mx-auto px-4 sm:px-6 reveal">
+  <div class="flex items-center gap-3 mb-6">
+    <span class="font-mono text-xs text-emeraldAcc">03.</span>
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+      <span data-lang="id">{uiCopy.writeups.title.id}</span>
+      <span data-lang="en">{uiCopy.writeups.title.en}</span>
+    </h2>
+    <div class="h-px flex-1 bg-borderHair ml-2"></div>
+    <a
+      href="/writeups"
+      class="font-mono text-xs text-cyanAcc hover:text-emeraldAcc transition-colors shrink-0"
+    >
+      <span data-lang="id">{uiCopy.writeups.viewAll.id} ({writeups.length}) →</span>
+      <span data-lang="en">{uiCopy.writeups.viewAll.en} ({writeups.length}) →</span>
+    </a>
+  </div>
+
+  <!-- Focus Domains & Events Strip (Individual) -->
+  <div class="rounded-xl border border-borderHair bg-surface p-4 sm:p-5 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="flex flex-wrap gap-2">
+      {siteConfig.ctfEvents.map((ev) => (
+        <span class="px-2.5 py-0.5 rounded-full border border-emeraldAcc/30 bg-emeraldAcc/10 text-emeraldAcc font-mono text-[11px]">
+          {ev}
+        </span>
+      ))}
+    </div>
+    <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-textMuted">
+      {siteConfig.ctfDomains.map((domain) => (
+        <span class="px-2 py-1 rounded bg-obsidian border border-borderHair">{domain}</span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Write-up Cards linking to dedicated Astro Content Collection reader pages -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {writeups.map((entry) => (
+      <a
+        href={`/writeups/${entry.id}`}
+        class="group rounded-xl border border-borderHair bg-surface p-6 flex flex-col justify-between gap-5 hover:border-cyanAcc/60 hover:-translate-y-0.5 transition-all duration-200"
+      >
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+            <span class="px-2.5 py-0.5 rounded bg-cyanAcc/10 border border-cyanAcc/25 text-cyanAcc">
+              {entry.data.category}
+            </span>
+            <span class="text-textMuted">{entry.data.date}</span>
+          </div>
+          <h3 class="text-lg font-bold text-textPrimary group-hover:text-cyanAcc transition-colors leading-snug">
+            {entry.data.title}
+          </h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            <span data-lang="id">{entry.data.summaryId}</span>
+            <span data-lang="en">{entry.data.summaryEn}</span>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-borderHair/60">
+          <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-textMuted">
+            {entry.data.tags.map((tag) => (
+              <span class="px-2 py-0.5 rounded bg-obsidian border border-borderHair">{tag}</span>
+            ))}
+          </div>
+          <span class="font-mono text-xs text-emeraldAcc">
+            <span data-lang="id">{uiCopy.writeups.readMore.id}</span>
+            <span data-lang="en">{uiCopy.writeups.readMore.en}</span>
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

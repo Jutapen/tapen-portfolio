@@ -1,0 +1,232 @@
+---
+import { certificatesData } from '../data/certificates';
+import { uiCopy } from '../data/profile';
+---
+
+<section id="certificates" class="py-20 sm:py-24 border-t border-borderHair/70 bg-[#0D1219]/60 reveal">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="font-mono text-xs text-emeraldAcc">04.</span>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+        <span data-lang="id">{uiCopy.certificates.title.id}</span>
+        <span data-lang="en">{uiCopy.certificates.title.en}</span>
+      </h2>
+      <div class="h-px flex-1 bg-borderHair ml-2"></div>
+    </div>
+
+    <p class="text-sm sm:text-base text-textMuted max-w-2xl mb-6">
+      <span data-lang="id">{uiCopy.certificates.subtitle.id}</span>
+      <span data-lang="en">{uiCopy.certificates.subtitle.en}</span>
+    </p>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex flex-wrap gap-2 mb-8" id="cert-filters" role="group" aria-label="Filter certificates">
+      <button type="button" class="cert-filter-btn filter-btn active min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-surface text-xs font-mono text-textMuted hover:text-textPrimary transition-colors" data-cert-filter="all">
+        <span data-lang="id">{uiCopy.certificates.filters.all.id} ({certificatesData.length})</span>
+        <span data-lang="en">{uiCopy.certificates.filters.all.en} ({certificatesData.length})</span>
+      </button>
+      <button type="button" class="cert-filter-btn filter-btn min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-surface text-xs font-mono text-textMuted hover:text-textPrimary transition-colors" data-cert-filter="ctf">
+        <span data-lang="id">{uiCopy.certificates.filters.ctf.id}</span>
+        <span data-lang="en">{uiCopy.certificates.filters.ctf.en}</span>
+      </button>
+      <button type="button" class="cert-filter-btn filter-btn min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-surface text-xs font-mono text-textMuted hover:text-textPrimary transition-colors" data-cert-filter="cyber-tech">
+        <span data-lang="id">{uiCopy.certificates.filters.cyberTech.id}</span>
+        <span data-lang="en">{uiCopy.certificates.filters.cyberTech.en}</span>
+      </button>
+      <button type="button" class="cert-filter-btn filter-btn min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-surface text-xs font-mono text-textMuted hover:text-textPrimary transition-colors" data-cert-filter="org-leadership">
+        <span data-lang="id">{uiCopy.certificates.filters.orgLeadership.id}</span>
+        <span data-lang="en">{uiCopy.certificates.filters.orgLeadership.en}</span>
+      </button>
+    </div>
+
+    <!-- Certificates Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="certs-grid">
+      {certificatesData.map((cert) => (
+        <article
+          data-cert-card
+          data-cert-category={cert.category}
+          data-cert-id={cert.id}
+          tabindex="0"
+          role="button"
+          class="group cursor-pointer rounded-xl border border-borderHair bg-surface overflow-hidden flex flex-col hover:border-emeraldAcc/60 hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emeraldAcc/60"
+        >
+          <div class="relative aspect-[16/10] bg-obsidian overflow-hidden border-b border-borderHair/80">
+            <img
+              src={cert.image}
+              alt={cert.title}
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+            />
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-obsidian/95 border border-emeraldAcc/35 font-mono text-[10px] text-emeraldAcc">
+              <span data-lang="id">{cert.badge.id}</span>
+              <span data-lang="en">{cert.badge.en}</span>
+            </span>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] text-textMuted">
+                <span class="truncate">{cert.issuer}</span>
+                <span class="shrink-0">{cert.date}</span>
+              </div>
+              <h3 class="text-sm font-bold text-textPrimary group-hover:text-emeraldAcc transition-colors leading-snug">
+                {cert.title}
+              </h3>
+              <p class="text-xs text-textMuted leading-relaxed line-clamp-3">
+                <span data-lang="id">{cert.description.id}</span>
+                <span data-lang="en">{cert.description.en}</span>
+              </p>
+            </div>
+
+            <div class="pt-2 border-t border-borderHair/60 font-mono text-[11px] text-cyanAcc">
+              <span data-lang="id">Perbesar Sertifikat</span>
+              <span data-lang="en">Inspect Certificate</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Certificate Lightbox Modal -->
+<div
+  id="cert-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cm-title"
+>
+  <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border border-borderHair bg-surface shadow-2xl">
+    <div class="sticky top-0 z-10 px-5 py-3.5 bg-surface border-b border-borderHair flex items-center justify-between gap-4">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 font-mono text-[11px]">
+          <span id="cm-badge" class="px-2 py-0.5 rounded bg-emeraldAcc/10 border border-emeraldAcc/25 text-emeraldAcc"></span>
+          <span id="cm-date" class="text-textMuted"></span>
+        </div>
+        <h3 id="cm-title" class="text-base sm:text-lg font-bold text-textPrimary mt-1 truncate"></h3>
+      </div>
+      <button
+        id="cm-close"
+        type="button"
+        aria-label="Close certificate preview"
+        class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-borderHair bg-obsidian text-textMuted hover:text-textPrimary hover:border-emeraldAcc/50 transition-colors shrink-0"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <div class="rounded-xl overflow-hidden border border-borderHair bg-obsidian">
+        <img id="cm-img" src="" alt="" class="w-full h-auto max-h-[65vh] object-contain mx-auto" />
+      </div>
+      <div class="space-y-1.5 text-sm">
+        <div id="cm-issuer" class="font-mono text-xs text-cyanAcc"></div>
+        <p id="cm-desc" class="text-textMuted leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="certs-json" type="application/json" set:html={JSON.stringify(certificatesData)}></script>
+
+<script>
+  import type { CertificateItem } from '../data/certificates';
+
+  const rawCerts = document.getElementById('certs-json')?.textContent ?? '[]';
+  const certs: CertificateItem[] = JSON.parse(rawCerts);
+
+  const certFilterBtns = document.querySelectorAll<HTMLButtonElement>('.cert-filter-btn');
+  const certCards = document.querySelectorAll<HTMLElement>('[data-cert-card]');
+  const certModal = document.getElementById('cert-modal');
+  const certClose = document.getElementById('cm-close');
+  let activeCertId: string | null = null;
+
+  function getLang(): 'id' | 'en' {
+    return document.documentElement.lang === 'en' ? 'en' : 'id';
+  }
+
+  certFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.certFilter ?? 'all';
+      certFilterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      certCards.forEach((card) => {
+        const cat = card.dataset.certCategory;
+        card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+      });
+    });
+  });
+
+  function populateCertModal(c: CertificateItem) {
+    const lang = getLang();
+    const badge = document.getElementById('cm-badge');
+    const date = document.getElementById('cm-date');
+    const title = document.getElementById('cm-title');
+    const img = document.getElementById('cm-img') as HTMLImageElement | null;
+    const issuer = document.getElementById('cm-issuer');
+    const desc = document.getElementById('cm-desc');
+
+    if (badge) badge.textContent = c.badge[lang];
+    if (date) date.textContent = c.date;
+    if (title) title.textContent = c.title;
+    if (img) {
+      img.src = c.image;
+      img.alt = c.title;
+    }
+    if (issuer) issuer.textContent = c.issuer;
+    if (desc) desc.textContent = c.description[lang];
+  }
+
+  function openCertModal(id: string) {
+    const cert = certs.find((item) => item.id === id);
+    if (!cert || !certModal) return;
+    activeCertId = id;
+    populateCertModal(cert);
+    certModal.classList.remove('hidden');
+    certModal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCertModal() {
+    if (!certModal) return;
+    activeCertId = null;
+    certModal.classList.add('hidden');
+    certModal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  certCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const id = card.dataset.certId;
+      if (id) openCertModal(id);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const id = card.dataset.certId;
+        if (id) openCertModal(id);
+      }
+    });
+  });
+
+  certClose?.addEventListener('click', closeCertModal);
+  certModal?.addEventListener('click', (e) => {
+    if (e.target === certModal) closeCertModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeCertId) closeCertModal();
+  });
+
+  window.addEventListener('tapen:langchange', () => {
+    if (!activeCertId) return;
+    const cert = certs.find((item) => item.id === activeCertId);
+    if (cert) populateCertModal(cert);
+  });
+</script>

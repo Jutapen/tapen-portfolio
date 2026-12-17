@@ -1,0 +1,333 @@
+---
+import { projectsData } from '../data/projects';
+import { uiCopy } from '../data/profile';
+---
+
+<section id="projects" class="py-20 sm:py-24 border-t border-borderHair/70 bg-[#0D1219]/60 reveal">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="font-mono text-xs text-emeraldAcc">02.</span>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+        <span data-lang="id">{uiCopy.projects.title.id}</span>
+        <span data-lang="en">{uiCopy.projects.title.en}</span>
+      </h2>
+      <div class="h-px flex-1 bg-borderHair ml-2"></div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap gap-2 mb-8" id="project-filters" role="group" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn active min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-surface text-xs font-mono text-textMuted hover:text-textPrimary transition-colors" data-filter="all">
+        <span data-lang="id">{uiCopy.projects.filters.all.id}</span>
+        <span data-lang="en">{uiCopy.projects.filters.all.en}</span>
+      </button>
+      <button type="button" class="filter-btn min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-surface text-xs font-mono text-textMuted hover:text-textPrimary transition-colors" data-filter="cyber">
+        <span data-lang="id">{uiCopy.projects.filters.cyber.id}</span>
+        <span data-lang="en">{uiCopy.projects.filters.cyber.en}</span>
+      </button>
+      <button type="button" class="filter-btn min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-surface text-xs font-mono text-textMuted hover:text-textPrimary transition-colors" data-filter="automation">
+        <span data-lang="id">{uiCopy.projects.filters.automation.id}</span>
+        <span data-lang="en">{uiCopy.projects.filters.automation.en}</span>
+      </button>
+      <button type="button" class="filter-btn min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-surface text-xs font-mono text-textMuted hover:text-textPrimary transition-colors" data-filter="edu">
+        <span data-lang="id">{uiCopy.projects.filters.edu.id}</span>
+        <span data-lang="en">{uiCopy.projects.filters.edu.en}</span>
+      </button>
+    </div>
+
+    <!-- Project Cards Grid (Pre-rendered statically by Astro, filtered with zero-bloat JS) -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {projectsData.map((p) => (
+        <article
+          data-project-card
+          data-category={p.category}
+          data-project-id={p.id}
+          tabindex="0"
+          role="button"
+          class="project-card cursor-pointer group rounded-xl border border-borderHair bg-surface p-5 flex flex-col justify-between gap-4 hover:border-emeraldAcc/60 hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emeraldAcc/60"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-emeraldAcc/10 border border-emeraldAcc/25 text-emeraldAcc">
+                <span data-lang="id">{p.badge.id}</span>
+                <span data-lang="en">{p.badge.en}</span>
+              </span>
+              <span class="text-textMuted">{p.period}</span>
+            </div>
+            <h3 class="text-base font-bold text-textPrimary group-hover:text-emeraldAcc transition-colors leading-snug">
+              {p.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+              <span data-lang="id">{p.summary.id}</span>
+              <span data-lang="en">{p.summary.en}</span>
+            </p>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-borderHair/60">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-textMuted">
+              {p.stack.slice(0, 4).map((tech) => (
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderHair">{tech}</span>
+              ))}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-mono text-xs text-cyanAcc">
+                <span data-lang="id">{uiCopy.projects.viewDetail.id}</span>
+                <span data-lang="en">{uiCopy.projects.viewDetail.en}</span>
+              </div>
+              {p.writeupSlug && (
+                <span class="font-mono text-[10px] text-emeraldAcc/90 px-2 py-0.5 rounded bg-emeraldAcc/10 border border-emeraldAcc/20">
+                  Write-up
+                </span>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Shutterstock Highlight Strip -->
+    <div class="mt-8 rounded-xl border border-borderHair bg-surface/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="p-2.5 rounded-lg bg-amberAcc/10 text-amberAcc border border-amberAcc/20 shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-textPrimary">
+            <span data-lang="id">{uiCopy.projects.astroTitle.id}</span>
+            <span data-lang="en">{uiCopy.projects.astroTitle.en}</span>
+          </h4>
+          <p class="text-xs sm:text-sm text-textMuted mt-0.5">
+            <span data-lang="id">{uiCopy.projects.astroDesc.id}</span>
+            <span data-lang="en">{uiCopy.projects.astroDesc.en}</span>
+          </p>
+        </div>
+      </div>
+      <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border border-amberAcc/30 bg-amberAcc/10 text-amberAcc self-start sm:self-center shrink-0">
+        Jawa Timur · RAW/Night
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- Project Detail Modal -->
+<div
+  id="project-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="pm-title"
+>
+  <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-borderHair bg-surface shadow-2xl">
+    <div class="sticky top-0 z-10 px-6 py-4 bg-surface border-b border-borderHair flex items-center justify-between gap-4">
+      <div>
+        <span id="pm-badge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-emeraldAcc/10 border border-emeraldAcc/25 text-emeraldAcc"></span>
+        <h3 id="pm-title" class="text-lg sm:text-xl font-bold text-textPrimary mt-1.5"></h3>
+      </div>
+      <button
+        id="pm-close"
+        type="button"
+        aria-label="Close project detail modal"
+        class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-borderHair bg-obsidian text-textMuted hover:text-textPrimary hover:border-emeraldAcc/50 transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-6 space-y-5 text-sm leading-relaxed">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+        <div class="p-3 rounded-lg bg-obsidian border border-borderHair">
+          <span class="text-textMuted block mb-1">
+            <span data-lang="id">{uiCopy.projects.modalRole.id}</span>
+            <span data-lang="en">{uiCopy.projects.modalRole.en}</span>
+          </span>
+          <span id="pm-role" class="text-textPrimary font-medium"></span>
+        </div>
+        <div class="p-3 rounded-lg bg-obsidian border border-borderHair">
+          <span class="text-textMuted block mb-1">
+            <span data-lang="id">{uiCopy.projects.modalPeriod.id}</span>
+            <span data-lang="en">{uiCopy.projects.modalPeriod.en}</span>
+          </span>
+          <span id="pm-period" class="text-textPrimary font-medium"></span>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-textPrimary mb-1.5">
+          <span data-lang="id">{uiCopy.projects.modalApproach.id}</span>
+          <span data-lang="en">{uiCopy.projects.modalApproach.en}</span>
+        </h4>
+        <p id="pm-approach" class="text-textMuted"></p>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-textPrimary mb-1.5">
+          <span data-lang="id">{uiCopy.projects.modalOutcome.id}</span>
+          <span data-lang="en">{uiCopy.projects.modalOutcome.en}</span>
+        </h4>
+        <p id="pm-outcome" class="text-textMuted"></p>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-textPrimary mb-2">
+          <span data-lang="id">{uiCopy.projects.modalStack.id}</span>
+          <span data-lang="en">{uiCopy.projects.modalStack.en}</span>
+        </h4>
+        <div id="pm-stack" class="flex flex-wrap gap-1.5 font-mono text-[11px]"></div>
+      </div>
+
+      <div id="pm-links" class="hidden pt-3 border-t border-borderHair flex flex-wrap gap-3 font-mono text-xs"></div>
+    </div>
+  </div>
+</div>
+
+<script id="projects-json" type="application/json" set:html={JSON.stringify(projectsData)}></script>
+
+<script>
+  import type { ProjectItem } from '../data/projects';
+
+  const rawJson = document.getElementById('projects-json')?.textContent ?? '[]';
+  const projects: ProjectItem[] = JSON.parse(rawJson);
+
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+  const modal = document.getElementById('project-modal');
+  const closeBtn = document.getElementById('pm-close');
+  let activeProjectId: string | null = null;
+
+  function getLang(): 'id' | 'en' {
+    return document.documentElement.lang === 'en' ? 'en' : 'id';
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter ?? 'all';
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      cards.forEach((card) => {
+        const cat = card.dataset.category;
+        if (filter === 'all' || cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  function populateModal(p: ProjectItem) {
+    const lang = getLang();
+    const badgeEl = document.getElementById('pm-badge');
+    const titleEl = document.getElementById('pm-title');
+    const roleEl = document.getElementById('pm-role');
+    const periodEl = document.getElementById('pm-period');
+    const approachEl = document.getElementById('pm-approach');
+    const outcomeEl = document.getElementById('pm-outcome');
+    const stackEl = document.getElementById('pm-stack');
+    const linksEl = document.getElementById('pm-links');
+
+    if (badgeEl) badgeEl.textContent = p.badge[lang];
+    if (titleEl) titleEl.textContent = p.title;
+    if (roleEl) roleEl.textContent = p.role[lang];
+    if (periodEl) periodEl.textContent = p.period;
+    if (approachEl) approachEl.textContent = p.approach[lang];
+    if (outcomeEl) outcomeEl.textContent = p.outcome[lang];
+
+    if (stackEl) {
+      stackEl.replaceChildren();
+      p.stack.forEach((tech) => {
+        const span = document.createElement('span');
+        span.className = 'px-2.5 py-1 rounded bg-obsidian border border-borderHair text-cyanAcc';
+        span.textContent = tech;
+        stackEl.appendChild(span);
+      });
+    }
+
+    if (linksEl) {
+      linksEl.replaceChildren();
+      let hasLinks = false;
+
+      if (p.githubUrl) {
+        hasLinks = true;
+        const a = document.createElement('a');
+        a.href = p.githubUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'px-3.5 py-2 rounded-lg border border-borderHair bg-obsidian text-textPrimary hover:border-emeraldAcc/60 hover:text-emeraldAcc transition-colors';
+        a.textContent = 'GitHub Repo →';
+        linksEl.appendChild(a);
+      }
+
+      if (p.liveUrl) {
+        hasLinks = true;
+        const a = document.createElement('a');
+        a.href = p.liveUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'px-3.5 py-2 rounded-lg bg-emeraldAcc text-obsidian font-semibold hover:bg-emerald-400 transition-colors';
+        a.textContent = 'Live Demo →';
+        linksEl.appendChild(a);
+      }
+
+      if (p.writeupSlug) {
+        hasLinks = true;
+        const a = document.createElement('a');
+        a.href = `/writeups/${p.writeupSlug}`;
+        a.className = 'px-3.5 py-2 rounded-lg border border-cyanAcc/40 bg-cyanAcc/10 text-cyanAcc hover:bg-cyanAcc/20 transition-colors';
+        a.textContent = lang === 'en' ? 'Read Write-up →' : 'Baca Write-up →';
+        linksEl.appendChild(a);
+      }
+
+      linksEl.classList.toggle('hidden', !hasLinks);
+    }
+  }
+
+  function openModal(id: string) {
+    const project = projects.find((item) => item.id === id);
+    if (!project || !modal) return;
+    activeProjectId = id;
+    populateModal(project);
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    activeProjectId = null;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const id = card.dataset.projectId;
+      if (id) openModal(id);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const id = card.dataset.projectId;
+        if (id) openModal(id);
+      }
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeProjectId) closeModal();
+  });
+
+  window.addEventListener('tapen:langchange', () => {
+    if (!activeProjectId) return;
+    const project = projects.find((item) => item.id === activeProjectId);
+    if (project) populateModal(project);
+  });
+</script>

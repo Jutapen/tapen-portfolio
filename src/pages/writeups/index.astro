@@ -1,0 +1,222 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig, uiCopy } from '../../data/profile';
+
+const writeups = (await getCollection('writeups')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+
+const categories = Array.from(new Set(writeups.map((w) => w.data.category)));
+---
+
+<BaseLayout
+  title={`CTF Write-ups & Security Notes | ${siteConfig.alias} (${siteConfig.domain})`}
+  description="Arsip write-up CTF, investigasi forensik digital AWS, kriptografi, mobile security, ICS/OT, dan SIGINT oleh An Nafi Juta Jack Vucend (Jutapen)."
+  canonicalPath="/writeups"
+>
+  <section class="pt-28 pb-20 max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="mb-8 space-y-3">
+      <a href="/" class="inline-flex items-center gap-1.5 font-mono text-xs text-textMuted hover:text-emeraldAcc transition-colors">
+        <span aria-hidden="true">←</span>
+        <span>~/tapen.loc.cc</span>
+      </a>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-textPrimary">
+        <span data-lang="id">{uiCopy.writeups.title.id}</span>
+        <span data-lang="en">{uiCopy.writeups.title.en}</span>
+      </h1>
+      <p class="text-sm sm:text-base text-textMuted max-w-2xl">
+        <span data-lang="id">
+          Catatan teknis CTF, investigasi forensik digital, dan retrospektif infrastruktur kompetisi. Flag sensitif disamarkan secara default.
+        </span>
+        <span data-lang="en">
+          Technical CTF walkthroughs, digital forensics notes, and competition infrastructure retrospectives. Sensitive flags remain redacted by default.
+        </span>
+      </p>
+    </div>
+
+    <!-- Search & Category Filter Controls -->
+    <div class="rounded-xl border border-borderHair bg-surface p-4 sm:p-5 mb-8 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex-1">
+          <label for="wu-search" class="block font-mono text-[11px] text-textMuted mb-1.5">
+            <span data-lang="id">Cari judul, tag, atau topik</span>
+            <span data-lang="en">Search title, tag, or topic</span>
+          </label>
+          <input
+            id="wu-search"
+            type="search"
+            autocomplete="off"
+            placeholder="cth: AWS, ECDSA, SCADA, Smali, SIGINT..."
+            class="w-full min-h-[42px] px-3.5 py-2 rounded-lg border border-borderHair bg-obsidian font-mono text-xs sm:text-sm text-textPrimary placeholder:text-textMuted/50 focus:border-emeraldAcc"
+          />
+        </div>
+        <div class="sm:self-end">
+          <span id="wu-count" class="inline-block font-mono text-xs text-textMuted py-2">
+            {writeups.length} / {writeups.length}
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="wu-cat-filters" role="group" aria-label="Filter write-ups by category">
+        <button
+          type="button"
+          data-wu-filter="all"
+          class="wu-filter-btn filter-btn active min-h-[40px] sm:min-h-[34px] px-3.5 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-obsidian text-xs font-mono text-textMuted hover:text-textPrimary transition-colors"
+        >
+          <span data-lang="id">Semua ({writeups.length})</span>
+          <span data-lang="en">All ({writeups.length})</span>
+        </button>
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-wu-filter={cat}
+            class="wu-filter-btn filter-btn min-h-[40px] sm:min-h-[34px] px-3.5 py-2 sm:py-1.5 rounded-lg border border-borderHair bg-obsidian text-xs font-mono text-textMuted hover:text-textPrimary transition-colors"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Write-up Cards Grid -->
+    <div id="wu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {writeups.map((entry) => {
+        const searchIndex = [
+          entry.data.title,
+          entry.data.category,
+          entry.data.incidentId ?? '',
+          entry.data.summaryId,
+          entry.data.summaryEn,
+          ...entry.data.tags,
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return (
+          <a
+            href={`/writeups/${entry.id}`}
+            data-wu-card
+            data-wu-category={entry.data.category}
+            data-wu-search={searchIndex}
+            class="group rounded-xl border border-borderHair bg-surface p-6 flex flex-col justify-between gap-5 hover:border-cyanAcc/60 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-0.5 rounded bg-cyanAcc/10 border border-cyanAcc/25 text-cyanAcc">
+                  {entry.data.category}
+                </span>
+                <span class="text-textMuted">{entry.data.date}</span>
+              </div>
+              <h2 class="text-lg font-bold text-textPrimary group-hover:text-cyanAcc transition-colors leading-snug">
+                {entry.data.title}
+              </h2>
+              <p class="text-sm text-textMuted leading-relaxed">
+                <span data-lang="id">{entry.data.summaryId}</span>
+                <span data-lang="en">{entry.data.summaryEn}</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-borderHair/60">
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-textMuted">
+                {entry.data.tags.map((tag) => (
+                  <span class="px-2 py-0.5 rounded bg-obsidian border border-borderHair">{tag}</span>
+                ))}
+              </div>
+              <span class="font-mono text-xs text-emeraldAcc">
+                <span data-lang="id">{uiCopy.writeups.readMore.id}</span>
+                <span data-lang="en">{uiCopy.writeups.readMore.en}</span>
+              </span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Empty State (R-27: explains cause + clear next action) -->
+    <div id="wu-empty" class="hidden rounded-xl border border-borderHair bg-surface p-8 text-center space-y-4">
+      <p class="text-sm sm:text-base text-textPrimary font-semibold">
+        <span data-lang="id">Tidak ada write-up yang cocok dengan pencarian atau kategori ini.</span>
+        <span data-lang="en">No write-ups match the current search query or category filter.</span>
+      </p>
+      <p class="text-xs sm:text-sm text-textMuted">
+        <span data-lang="id">Coba kata kunci lain atau kembalikan filter ke semua kategori.</span>
+        <span data-lang="en">Try another keyword or reset the filter to show all categories.</span>
+      </p>
+      <button
+        id="wu-reset-btn"
+        type="button"
+        class="min-h-[42px] px-4 py-2 rounded-lg bg-emeraldAcc text-obsidian font-mono text-xs font-semibold hover:bg-emerald-400 transition-colors"
+      >
+        <span data-lang="id">Reset Filter</span>
+        <span data-lang="en">Reset Filters</span>
+      </button>
+    </div>
+  </section>
+
+  <script>
+    const searchInput = document.getElementById('wu-search') as HTMLInputElement | null;
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.wu-filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('[data-wu-card]');
+    const countEl = document.getElementById('wu-count');
+    const emptyEl = document.getElementById('wu-empty');
+    const resetBtn = document.getElementById('wu-reset-btn');
+
+    let activeCategory = 'all';
+
+    function applyWriteupFilters() {
+      const query = (searchInput?.value ?? '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const cat = card.dataset.wuCategory ?? '';
+        const text = card.dataset.wuSearch ?? '';
+        const matchCat = activeCategory === 'all' || cat === activeCategory;
+        const matchQuery = !query || text.includes(query);
+        const show = matchCat && matchQuery;
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${visibleCount} / ${cards.length}`;
+      }
+
+      emptyEl?.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.wuFilter ?? 'all';
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyWriteupFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyWriteupFilters);
+
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      activeCategory = 'all';
+      filterBtns.forEach((b) => {
+        b.classList.toggle('active', b.dataset.wuFilter === 'all');
+      });
+      applyWriteupFilters();
+      searchInput?.focus();
+    });
+
+    function syncPlaceholder(lang: string) {
+      if (!searchInput) return;
+      searchInput.placeholder =
+        lang === 'en'
+          ? 'e.g. AWS, ECDSA, SCADA, Smali, SIGINT...'
+          : 'cth: AWS, ECDSA, SCADA, Smali, SIGINT...';
+    }
+
+    syncPlaceholder(document.documentElement.lang);
+    window.addEventListener('tapen:langchange', (ev) => {
+      const custom = ev as CustomEvent<{ lang: string }>;
+      syncPlaceholder(custom.detail.lang);
+    });
+  </script>
+</BaseLayout>

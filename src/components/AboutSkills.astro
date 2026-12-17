@@ -1,0 +1,102 @@
+---
+import { skillGroups, uiCopy } from '../data/profile';
+
+const accentClasses = {
+  emerald: {
+    card: 'hover:border-emeraldAcc/40',
+    icon: 'bg-emeraldAcc/10 text-emeraldAcc border-emeraldAcc/20',
+  },
+  cyan: {
+    card: 'hover:border-cyanAcc/40',
+    icon: 'bg-cyanAcc/10 text-cyanAcc border-cyanAcc/20',
+  },
+  amber: {
+    card: 'hover:border-amberAcc/40',
+    icon: 'bg-amberAcc/10 text-amberAcc border-amberAcc/20',
+  },
+} as const;
+---
+
+<section id="about" class="py-20 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 reveal">
+  <div class="flex items-center gap-3 mb-4">
+    <span class="font-mono text-xs text-emeraldAcc">01.</span>
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+      <span data-lang="id">{uiCopy.about.title.id}</span>
+      <span data-lang="en">{uiCopy.about.title.en}</span>
+    </h2>
+    <div class="h-px flex-1 bg-borderHair ml-2"></div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+    <!-- Bio -->
+    <div class="lg:col-span-5 space-y-4 text-textMuted leading-relaxed text-sm sm:text-base">
+      <div data-lang="id" class="space-y-4">
+        <p>
+          Perjalanan saya di dunia teknologi dimulai dari <strong class="text-textPrimary font-medium">SMK Nasional Dawarblandong (2021–2024)</strong> jurusan Teknik Komputer dan Jaringan (TKJ), lengkap dengan pengalaman PKL di <strong class="text-textPrimary font-medium">LINK COMP</strong> (perakitan PC, instalasi OS, dan hardware troubleshooting). Setelah lulus, saya bekerja sebagai Operator Packing di <strong class="text-textPrimary font-medium">PT Wahana Pelita Persada</strong> selama lebih dari 1 tahun sebelum melanjutkan studi <strong class="text-textPrimary font-medium">S1 Teknologi Informasi angkatan 2025 (IT-08-02)</strong> di <strong class="text-textPrimary font-medium">Telkom University Surabaya</strong>.
+        </p>
+        <p>
+          Saat ini saya berfokus pada <span class="text-emeraldAcc">Cybersecurity</span>, <span class="text-cyanAcc">Digital Forensics</span>, dan otomasi alur kerja, dengan aspirasi karier sebagai <strong class="text-textPrimary font-medium">Cyber Intelligence Analyst / Security Agent</strong> (termasuk cita-cita berkontribusi di <strong class="text-textPrimary font-medium">BSSN</strong> setelah lulus).
+        </p>
+        <p>
+          Di lingkungan kampus dan komunitas, saya merupakan <strong class="text-textPrimary font-medium">anggota aktif HIMATISI</strong>, <strong class="text-textPrimary font-medium">Webometrics Backlink Officer (Webo Army)</strong>, serta <strong class="text-textPrimary font-medium">Pembina Pramuka bersertifikat KMD (2026)</strong> di SD Negeri 223 &amp; 225 Gresik sejak November 2023.
+        </p>
+      </div>
+
+      <div data-lang="en" class="space-y-4">
+        <p>
+          My journey in tech began at <strong class="text-textPrimary font-medium">SMK Nasional Dawarblandong (2021–2024)</strong> majoring in Computer &amp; Network Engineering (TKJ), including an IT technician internship at <strong class="text-textPrimary font-medium">LINK COMP</strong> (PC assembly, OS setup, and hardware troubleshooting). After graduating, I worked for over a year at <strong class="text-textPrimary font-medium">PT Wahana Pelita Persada</strong> before pursuing my <strong class="text-textPrimary font-medium">B.Sc. in Information Technology (Class of 2025, IT-08-02)</strong> at <strong class="text-textPrimary font-medium">Telkom University Surabaya</strong>.
+        </p>
+        <p>
+          Today I focus on <span class="text-emeraldAcc">Cybersecurity</span>, <span class="text-cyanAcc">Digital Forensics</span>, and workflow automation, aiming for a career as a <strong class="text-textPrimary font-medium">Cyber Intelligence Analyst / Security Agent</strong> (aspiring to serve at <strong class="text-textPrimary font-medium">BSSN</strong> after graduation).
+        </p>
+        <p>
+          Across campus and community spaces, I am an <strong class="text-textPrimary font-medium">active HIMATISI member</strong>, <strong class="text-textPrimary font-medium">Webometrics Backlink Officer (Webo Army)</strong>, and <strong class="text-textPrimary font-medium">KMD-certified Scout Leader (2026)</strong> mentoring students at SD Negeri 223 &amp; 225 Gresik since November 2023.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4-Card Skill Matrix -->
+    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {skillGroups.map((group) => {
+        const cls = accentClasses[group.accent];
+        return (
+          <div class={`rounded-xl border border-borderHair bg-surface p-5 transition-colors ${cls.card}`}>
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class={`p-2 rounded-lg border ${cls.icon}`} aria-hidden="true">
+                {group.id === 'cyber' && (
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                )}
+                {group.id === 'dev' && (
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+                  </svg>
+                )}
+                {group.id === 'cloud' && (
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+                  </svg>
+                )}
+                {group.id === 'community' && (
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z" />
+                  </svg>
+                )}
+              </div>
+              <h3 class="font-semibold text-sm text-textPrimary">
+                <span data-lang="id">{group.title.id}</span>
+                <span data-lang="en">{group.title.en}</span>
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-textMuted">
+              {group.items.map((skill) => (
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderHair">{skill}</span>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

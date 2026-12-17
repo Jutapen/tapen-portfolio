@@ -1,0 +1,53 @@
+---
+import { experienceData } from '../data/experience';
+import { uiCopy } from '../data/profile';
+---
+
+<section id="experience" class="py-20 sm:py-24 border-t border-borderHair/70 bg-[#0D1219]/60 reveal">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center gap-3 mb-10">
+      <span class="font-mono text-xs text-emeraldAcc">05.</span>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+        <span data-lang="id">{uiCopy.experience.title.id}</span>
+        <span data-lang="en">{uiCopy.experience.title.en}</span>
+      </h2>
+      <div class="h-px flex-1 bg-borderHair ml-2"></div>
+    </div>
+
+    <div class="relative border-l border-borderHair ml-3 space-y-7">
+      {experienceData.map((item) => {
+        const dotClass = item.highlight
+          ? 'bg-emeraldAcc ring-4 ring-emeraldAcc/15'
+          : 'bg-surface border-2 border-emeraldAcc/70';
+        return (
+          <div class="relative pl-7">
+            <span class={`absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full ${dotClass}`} aria-hidden="true"></span>
+            <div class="rounded-xl border border-borderHair bg-surface p-5 hover:border-emeraldAcc/40 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-xs text-emeraldAcc">
+                  {typeof item.date === 'string' ? (
+                    item.date
+                  ) : (
+                    <>
+                      <span data-lang="id">{item.date.id}</span>
+                      <span data-lang="en">{item.date.en}</span>
+                    </>
+                  )}
+                </span>
+                <span class="font-mono text-[11px] text-textMuted">{item.org}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-textPrimary">
+                <span data-lang="id">{item.title.id}</span>
+                <span data-lang="en">{item.title.en}</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-textMuted mt-1.5 leading-relaxed">
+                <span data-lang="id">{item.desc.id}</span>
+                <span data-lang="en">{item.desc.en}</span>
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
